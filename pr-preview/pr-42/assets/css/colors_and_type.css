@@ -1,0 +1,273 @@
+/* ============================================================
+   NIGHT BROWNIE · Colors & Type
+   The Midnight Palette + Single-Family Typography
+   Source of truth for tokens. See README.md for full rationale.
+   ============================================================ */
+
+/* Public Sans — body & headlines (single-family rule) */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..900;1,300..900&display=swap');
+
+:root {
+  /* ---------- Brand palette · OKLCH ---------- */
+  --midnight-indigo: oklch(25% 0.08 260); /* primary · nav, card-headers, links, active */
+  --twilight-purple: oklch(30% 0.09 295); /* companion tone */
+  --moonlit-silver: oklch(80% 0.02 260); /* secondary accents */
+  --biolume-cyan: oklch(80% 0.12 200); /* primary CTA · guiding light */
+  --biolume-violet: oklch(70% 0.15 300); /* mascot glow · violet */
+  --starlight-white: oklch(96% 0.02 200); /* radiant accent */
+  --velvet-black: oklch(12% 0.01 260); /* body bg · never #000 */
+  --moonlit-white: oklch(95% 0.01 260); /* default text color */
+
+  /* ---------- Tonal ramps (from DESIGN.json) ---------- */
+  --indigo-100: #0C1524;
+  --indigo-200: #121F38;
+  --indigo-300: #1A2136;
+  --indigo-400: #252F52;
+  --indigo-500: #3D4D7A;
+  --indigo-600: #5D6D97;
+  --indigo-700: #7B8AB0;
+  --indigo-800: #A3AECA;
+
+  --purple-100: #1A1224;
+  --purple-200: #261A38;
+  --purple-300: #362A54;
+  --purple-400: #4A3B70;
+  --purple-500: #635292;
+  --purple-600: #816FB8;
+  --purple-700: #A492D1;
+  --purple-800: #CCBEE9;
+
+  --cyan-100: #004B5C;
+  --cyan-200: #006B82;
+  --cyan-300: #008DA8;
+  --cyan-400: #00B0D1;
+  --cyan-500: #7EE2F5;
+  --cyan-600: #B3F0FC;
+  --cyan-700: #D9F8FE;
+  --cyan-800: #F0FDFF;
+
+  --silver-100: #252833;
+  --silver-200: #3D4252;
+  --silver-300: #5B6175;
+  --silver-400: #7D8499;
+  --silver-500: #A4ACBF;
+  --silver-600: #CCD2E0;
+  --silver-700: #D4D9EB;
+  --silver-800: #F0F2F7;
+
+  --velvet-100: #05070A;
+  --velvet-200: #0A0D14;
+  --velvet-300: #131820;
+  --velvet-400: #1D2535;
+  --velvet-500: #263048;
+  --velvet-600: #36456A;
+  --velvet-700: #485E8C;
+  --velvet-800: #6D86B8;
+
+  /* ---------- Surface tokens ---------- */
+  --surface: var(--velvet-black); /* page bg */
+  --surface-tinted: oklch(15% 0.01 260); /* alternating sections */
+  --surface-sidebar: oklch(25% 0.08 260 / 10%); /* indigo wash */
+  --surface-deep: oklch(10% 0.01 260); /* deepest surface */
+  --surface-contrast: oklch(95% 0.01 260 / 12%); /* contrast bg */
+
+  /* ---------- Foreground tokens ---------- */
+  --fg-1: var(--moonlit-white); /* body */
+  --fg-2: oklch(80% 0.02 260); /* secondary prose (silver) */
+  --fg-3: oklch(60% 0.02 260); /* tertiary / meta */
+  --fg-on-dark: var(--moonlit-white); /* text on indigo/purple */
+  --fg-on-dark-2: oklch(85% 0.01 260); /* secondary on dark */
+
+  /* ---------- Borders ---------- */
+  --border-hairline: oklch(80% 0.02 260 / 12%); /* low-contrast separator */
+  --border-default: oklch(80% 0.02 260 / 20%); /* card edge */
+  --border-strong: var(--biolume-cyan); /* vibrant accent border */
+  --search-border: 1px solid oklch(96% 0.008 258 / 25%);
+  --card-border: 1px solid var(--border-default);
+
+  /* ---------- API doc-label colors (The Midnight Palette) ---------- */
+  --doc-label-private-bg: oklch(35% 0.12 15);
+  --doc-label-property-bg: oklch(33% 0.10 155);
+  --doc-label-read-only-bg: oklch(82% 0.16 95);
+  --doc-label-fg-light: oklch(98% 0.005 258);
+  --doc-label-fg-dark: oklch(15% 0.015 258);
+
+  --doc-symbol-module-fg: var(--biolume-cyan);
+  --doc-symbol-class-fg: var(--purple-400);
+  --doc-symbol-type_alias-fg: var(--purple-400);
+  --doc-symbol-function-fg: var(--cyan-400);
+  --doc-symbol-method-fg: var(--cyan-400);
+  --doc-symbol-attribute-fg: var(--moonlit-silver);
+  --doc-symbol-parameter-fg: var(--moonlit-silver);
+  --doc-symbol-type_parameter-fg: var(--moonlit-silver);
+
+
+  /* ---------- Type scale ---------- */
+  --font-sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+
+  --fs-xs: 0.625rem;
+  --fs-sm: 0.75rem;
+  --fs-md: 0.875rem;
+  --fs-eyebrow: 0.75rem; /* 12px · uppercase section labels */
+  --fs-label: 0.8125rem; /* 13px · meta, tags, sidebar 2nd */
+  --fs-body-sm: 0.875rem; /* 14px · code, dense UI */
+  --fs-body: 1rem; /* 16px · prose */
+  --fs-body-lg: 1.125rem; /* 18px · hero descriptor */
+  --fs-h3: 1.14rem; /* card title scale */
+  --fs-h2: 1.5rem; /* 24px · subhead default */
+  --fs-h1: 2.25rem; /* 36px · heading default */
+  --fs-hero: clamp(2.25rem, 4vw + 1rem, 4rem); /* 36–64px hero */
+  --fs-nav-item: 0.875rem; /* 14px · nav menu item */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.12;
+  --lh-snug: 1.334;
+  --lh-normal: 1.6;
+  --lh-loose: 1.75;
+
+  --ls-tight: -0.015em;
+  --ls-normal: 0;
+  --ls-label: 0.02857em;
+  --ls-eyebrow: 0.08em;
+
+  /* ---------- Spacing & radii ---------- */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-pill: 100px;
+
+  /* ---------- Motion ---------- */
+  --ease-standard: cubic-bezier(0, 0, 0.2, 1);
+  --dur-fast: 150ms;
+
+  /* ---------- Layout ---------- */
+  --header-height: 66px;
+  --footer-height: 48px;
+  --nav-width: 260px;
+  --toc-width: 220px;
+
+  --breadcrumb-icon: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>')
+}
+
+/* ============================================================
+   SEMANTIC ELEMENT STYLES
+   Apply to bare HTML; component CSS extends from here.
+   ============================================================ */
+
+html {
+  font-family: var(--font-sans);
+  color: var(--fg-1);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+}
+
+h1, .h1 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  letter-spacing: var(--ls-tight);
+  text-wrap: balance;
+  color: var(--biolume-cyan);
+  margin: 0 0 1.5rem;
+}
+
+h2, .h2 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-normal);
+  color: var(--fg-1);
+  margin: 0 0 0.75rem;
+}
+
+h3, .h3 {
+  font-family: var(--font-sans);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  margin: 0 0 0.5rem;
+}
+
+p, .p {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-normal);
+  color: var(--fg-1);
+  max-width: 70ch; /* Do: cap prose at 70ch */
+  margin: 0 0 1em;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: var(--fw-medium);
+  letter-spacing: var(--ls-eyebrow);
+  text-transform: uppercase;
+  color: var(--biolume-violet);
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-label);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-loose);
+  letter-spacing: var(--ls-label);
+  color: var(--fg-2);
+}
+
+.intro p {
+  font-size: var(--fs-body-lg);
+  line-height: var(--lh-normal);
+  color: var(--fg-2);
+}
+
+code, .code, kbd, samp, pre {
+  font-family: var(--font-mono);
+  font-size: var(--fs-body-sm);
+  background: var(--surface-tinted);
+  padding: 1px 6px;
+  border-radius: var(--radius-sm);
+}
+
+a {
+  color: var(--moonlit-silver);
+  text-decoration-color: var(--border-default);
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+a:hover {
+  color: var(--biolume-cyan);
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-hairline);
+  margin: var(--space-lg) 0;
+}
+
+::selection {
+  background: var(--biolume-cyan);
+  color: var(--velvet-black);
+}
